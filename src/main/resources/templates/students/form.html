@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <h1>New student</h1>
+  <form th:action="@{/admin/students}" th:object="${student}" method="post">
+    <label>Name <input th:field="*{name}"></label>
+    <p th:errors="*{name}"></p>
+    <label>Email <input th:field="*{email}"></label>
+    <p th:errors="*{email}"></p>
+    <button type="submit">Save</button>
+  </form>
+</body>
+</html>
