@@ -9,7 +9,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/admin/students")
+@RequestMapping("/students")
 public class StudentController {
     private final StudentService service;
 
@@ -32,6 +32,6 @@ public class StudentController {
                          BindingResult result) {
         if (result.hasErrors()) return "students/form";
         service.create(student);
-        return "redirect:/admin/students";
+        return "redirect:/students";
     }
 }
