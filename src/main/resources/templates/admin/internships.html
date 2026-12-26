@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Internships</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1>Internships</h1>
+<p th:text="|Total: ${internships.size()} - Planned: ${planned} - In progress: ${inProgress} - Completed: ${completed}|"></p>
+<a th:href="@{/admin/internships/new}">New internship</a>
+<table>
+  <thead><tr><th>Student</th><th>Company</th><th>Teacher</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr th:each="item : ${internships}">
+      <td th:text="${item.student.firstName + ' ' + item.student.lastName}"></td>
+      <td th:text="${item.company.name}"></td>
+      <td th:text="${item.teacher != null ? item.teacher.firstName + ' ' + item.teacher.lastName : 'Not assigned'}"></td>
+      <td th:text="${item.startDate}"></td>
+      <td th:text="${item.endDate}"></td>
+      <td th:text="${item.status}"></td>
+      <td><a th:href="@{/admin/internships/{id}/edit(id=${item.id})}">Edit / assign teacher</a></td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
