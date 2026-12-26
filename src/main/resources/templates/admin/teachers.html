@@ -22,6 +22,7 @@
       <td>
         <a th:href="@{/admin/teachers/{id}/edit(id=${item.id})}">Edit</a>
         <form th:action="@{/admin/teachers/{id}/delete(id=${item.id})}" method="post"><button type="submit">Delete</button></form>
+        <form th:action="@{/admin/teachers/{id}/delete(id=${item.id})}" method="post" onsubmit="return confirm('Delete this item?')"><button type="submit">Delete</button></form>
       </td>
     </tr>
   </tbody>
