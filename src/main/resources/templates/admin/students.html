@@ -21,7 +21,8 @@
       <td th:text="${item.id}"></td><td th:text="${item.firstName}"></td><td th:text="${item.lastName}"></td><td th:text="${item.email}"></td>
       <td>
         <a th:href="@{/admin/students/{id}/edit(id=${item.id})}">Edit</a>
-        <form th:action="@{/admin/students/{id}/delete(id=${item.id})}" method="post"><button type="submit">Delete</button></form>
+        <form th:action="@{/admin/students/{id}/delete(id=${item.id})}" method="post" onsubmit="return confirm('Delete this item?')"><button type="submit">Delete</button></form>
+        <form th:action="@{/admin/students/{id}/delete(id=${item.id})}" method="post" onsubmit="return confirm('Delete this item?')"></form>
       </td>
     </tr>
   </tbody>
