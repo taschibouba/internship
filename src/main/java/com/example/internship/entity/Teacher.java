@@ -1,5 +1,6 @@
-package com.example.internship;
+package com.example.internship.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,7 +9,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-public class Student {
+public class Teacher {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -21,6 +22,7 @@ public class Student {
 
 	@NotBlank
 	@Email
+	@Column(unique = true)
 	private String email;
 
 	public Long getId() { return id; }

@@ -1,0 +1,58 @@
+package com.example.internship.web;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.example.internship.entity.Teacher;
+import com.example.internship.service.TeacherService;
+import jakarta.validation.Valid;
+
+@Controller
+@RequestMapping("/admin/teachers")
+public class TeacherController {
+	private final TeacherService service;
+
+	public TeacherController(TeacherService service) {
+		this.service = service;
+	}
+
+	@GetMapping
+	public String list(Model model) {
+		model.addAttribute("teacher", new Teacher());
+		return page(model);
+	}
+
+	@GetMapping("/{id}/edit")
+	public String edit(@PathVariable Long id, Model model) {
+		model.addAttribute("teacher", service.findById(id));
+		return page(model);
+	}
+
+	@PostMapping
+	public String save(@Valid Teacher teacher, BindingResult result, Model model) {
+		if (!result.hasFieldErrors("email") && service.emailTaken(teacher)) {
+			result.rejectValue("email", "duplicate", "This email is already used");
+		}
+		if (result.hasErrors()) {
+			return page(model);
+		}
+		service.save(teacher);
+		return "redirect:/admin/teachers";
+	}
+
+	@PostMapping("/{id}/delete")
+	public String delete(@PathVariable Long id) {
+		service.delete(id);
+		return "redirect:/admin/teachers";
+	}
+
+	private String page(Model model) {
+		model.addAttribute("teachers", service.findAll());
+		return "admin/teachers";
+	}
+}
