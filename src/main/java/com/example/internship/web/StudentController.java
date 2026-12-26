@@ -1,37 +1,58 @@
 package com.example.internship.web;
 
-import com.example.internship.dto.StudentDto;
-import com.example.internship.service.StudentService;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.example.internship.entity.Student;
+import com.example.internship.service.StudentService;
+import jakarta.validation.Valid;
 
 @Controller
-@RequestMapping("/students")
+@RequestMapping("/admin/students")
 public class StudentController {
-    private final StudentService service;
+	private final StudentService service;
 
-    public StudentController(StudentService service) { this.service = service; }
+	public StudentController(StudentService service) {
+		this.service = service;
+	}
 
-    @GetMapping
-    public String list(Model model) {
-        model.addAttribute("students", service.findAll());
-        return "students/list";
-    }
+	@GetMapping
+	public String list(Model model) {
+		model.addAttribute("student", new Student());
+		return page(model);
+	}
 
-    @GetMapping("/new")
-    public String form(Model model) {
-        model.addAttribute("student", new StudentDto());
-        return "students/form";
-    }
+	@GetMapping("/{id}/edit")
+	public String edit(@PathVariable Long id, Model model) {
+		model.addAttribute("student", service.findById(id));
+		return page(model);
+	}
 
-    @PostMapping
-    public String create(@Valid @ModelAttribute("student") StudentDto student,
-                         BindingResult result) {
-        if (result.hasErrors()) return "students/form";
-        service.create(student);
-        return "redirect:/students";
-    }
+	@PostMapping
+	public String save(@Valid Student student, BindingResult result, Model model) {
+		if (!result.hasFieldErrors("email") && service.emailTaken(student)) {
+			result.rejectValue("email", "duplicate", "This email is already used");
+		}
+		if (result.hasErrors()) {
+			return page(model);
+		}
+		service.save(student);
+		return "redirect:/admin/students";
+	}
+
+	@PostMapping("/{id}/delete")
+	public String delete(@PathVariable Long id) {
+		service.delete(id);
+		return "redirect:/admin/students";
+	}
+
+	private String page(Model model) {
+		model.addAttribute("students", service.findAll());
+		return "admin/students";
+	}
 }
