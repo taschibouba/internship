@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Teachers</title></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1>Teachers</h1>
+<form th:action="@{/admin/teachers}" th:object="${teacher}" method="post">
+  <input type="hidden" th:field="*{id}">
+  <label>First name <input th:field="*{firstName}"></label>
+  <div th:errors="*{firstName}"></div>
+  <label>Last name <input th:field="*{lastName}"></label>
+  <div th:errors="*{lastName}"></div>
+  <label>Email <input th:field="*{email}" type="email"></label>
+  <div th:errors="*{email}"></div>
+  <button type="submit">Save</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr th:each="item : ${teachers}">
+      <td th:text="${item.id}"></td><td th:text="${item.firstName}"></td><td th:text="${item.lastName}"></td><td th:text="${item.email}"></td>
+      <td>
+        <a th:href="@{/admin/teachers/{id}/edit(id=${item.id})}">Edit</a>
+        <form th:action="@{/admin/teachers/{id}/delete(id=${item.id})}" method="post"><button type="submit">Delete</button></form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

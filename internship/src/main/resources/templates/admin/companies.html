@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Companies</title></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1>Companies</h1>
+<form th:action="@{/admin/companies}" th:object="${company}" method="post">
+  <input type="hidden" th:field="*{id}">
+  <label>Name <input th:field="*{name}"></label>
+  <div th:errors="*{name}"></div>
+  <label>Email <input th:field="*{email}" type="email"></label>
+  <div th:errors="*{email}"></div>
+  <label>Address <input th:field="*{address}"></label>
+  <div th:errors="*{address}"></div>
+  <button type="submit">Save</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Address</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr th:each="item : ${companies}">
+      <td th:text="${item.id}"></td><td th:text="${item.name}"></td><td th:text="${item.email}"></td><td th:text="${item.address}"></td>
+      <td>
+        <a th:href="@{/admin/companies/{id}/edit(id=${item.id})}">Edit</a>
+        <form th:action="@{/admin/companies/{id}/delete(id=${item.id})}" method="post"><button type="submit">Delete</button></form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
