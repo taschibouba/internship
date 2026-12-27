@@ -2,6 +2,7 @@ package com.example.internship.service;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.internship.entity.Teacher;
@@ -11,9 +12,11 @@ import com.example.internship.repository.TeacherRepository;
 @Service
 public class TeacherService {
 	private final TeacherRepository repository;
+	private final PasswordEncoder encoder;
 
-	public TeacherService(TeacherRepository repository) {
+	public TeacherService(TeacherRepository repository, PasswordEncoder encoder) {
 		this.repository = repository;
+		this.encoder = encoder;
 	}
 
 	public List<Teacher> findAll() {
@@ -31,7 +34,13 @@ public class TeacherService {
 				: repository.existsByEmailAndIdNot(item.getEmail(), item.getId());
 	}
 
-	public void save(Teacher item) {
+	// A blank password keeps the current one
+	public void save(Teacher item, String password) {
+		if (password.isBlank()) {
+			item.setPasswordHash(item.getId() == null ? null : findById(item.getId()).getPasswordHash());
+		} else {
+			item.setPasswordHash(encoder.encode(password));
+		}
 		repository.save(item);
 	}
 

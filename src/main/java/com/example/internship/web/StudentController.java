@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.internship.entity.Student;
 import com.example.internship.service.StudentService;
@@ -34,14 +35,19 @@ public class StudentController {
 	}
 
 	@PostMapping
-	public String save(@Valid Student student, BindingResult result, Model model) {
+	public String save(@Valid Student student, BindingResult result,
+			@RequestParam(defaultValue = "") String password, Model model) {
 		if (!result.hasFieldErrors("email") && service.emailTaken(student)) {
 			result.rejectValue("email", "duplicate", "This email is already used");
 		}
-		if (result.hasErrors()) {
+		boolean badPassword = !password.isBlank() && (password.length() < 8 || password.length() > 64);
+		if (badPassword) {
+			model.addAttribute("passwordError", "Use 8 to 64 characters");
+		}
+		if (result.hasErrors() || badPassword) {
 			return page(model);
 		}
-		service.save(student);
+		service.save(student, password);
 		return "redirect:/admin/students";
 	}
 

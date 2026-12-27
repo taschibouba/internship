@@ -3,6 +3,7 @@ package com.example.internship.web;
 import java.time.LocalDateTime;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.internship.entity.*;
 import com.example.internship.exception.NotFoundException;
+import com.example.internship.security.AppUser;
 import com.example.internship.service.*;
 
 @Controller
@@ -35,11 +37,9 @@ public class TeacherSpaceController {
 		this.steps = steps;
 	}
 
-	// No login yet: the teacher picks their name
 	@GetMapping
-	public String choose(Model model) {
-		model.addAttribute("teachers", teachers.findAll());
-		return "teacher/choose";
+	public String home(@AuthenticationPrincipal AppUser user) {
+		return "redirect:/teacher/" + user.getId();
 	}
 
 	@GetMapping("/{teacherId}")
