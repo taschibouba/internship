@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>My internship</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+
+<h1>My internship</h1>
+<p id="info">Loading...</p>
+<p id="error"></p>
+
+<h2>Progress</h2>
+<form id="stepForm">
+    <label>Title <input name="title" required maxlength="255"></label>
+    <label>Description <input name="description" maxlength="2000"></label>
+    <button type="submit">Declare progress</button>
+</form>
+<ul id="steps"></ul>
+
+<h2>Deliverables</h2>
+<form id="deliverableForm">
+    <label>Title <input name="title" required maxlength="255"></label>
+    <label>Link <input name="url" type="url" required maxlength="500"></label>
+    <button type="submit">Submit</button>
+</form>
+<ul id="deliverables"></ul>
+
+<h2>Supervisor's observations</h2>
+<ul id="observations"></ul>
+
+<script th:src="@{/js/student.js}"></script>
+</body>
+</html>
