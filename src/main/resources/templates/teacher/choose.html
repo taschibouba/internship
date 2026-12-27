@@ -1,0 +1,14 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Teacher space</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1>Teacher space</h1>
+<table>
+  <thead><tr><th>Choose your name</th></tr></thead>
+  <tbody>
+    <tr th:each="t : ${teachers}"><td><a th:href="@{/teacher/{id}(id=${t.id})}" th:text="${t.firstName + ' ' + t.lastName}"></a></td></tr>
+  </tbody>
+</table>
+</body>
+</html>
