@@ -1,0 +1,21 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Teacher space</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1 th:text="|My students - ${teacher.firstName} ${teacher.lastName}|"></h1>
+<table>
+  <thead><tr><th>Student</th><th>Company</th><th>Start</th><th>End</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    <tr th:each="i : ${internships}">
+      <td th:text="${i.student.firstName + ' ' + i.student.lastName}"></td>
+      <td th:text="${i.company.name}"></td>
+      <td th:text="${i.startDate}"></td>
+      <td th:text="${i.endDate}"></td>
+      <td th:text="${i.status}"></td>
+      <td><a th:href="@{/teacher/{t}/internships/{id}(t=${teacher.id},id=${i.id})}">Follow up</a></td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
