@@ -1,0 +1,46 @@
+.student .hero {
+    margin-top: 1.5rem; padding: 1.5rem 1.8rem; border-radius: 16px;
+    background: #111a44; color: #fff;
+}
+.student .hero h1 { margin: 0 0 .4rem; }
+.student .hero h1::after { display: none; }
+.student .hero h1 + p {
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: none; color: #dbe1ff;
+}
+.student progress { width: 100%; height: 10px; margin-top: 1rem; accent-color: #8fa2ff; }
+.student #periodText { margin: .2rem 0 0; font-size: .9rem; color: #dbe1ff; }
+
+.student #error {
+    padding: .7rem 1rem; border-radius: 8px;
+    background: #fdecec; color: var(--danger);
+}
+.student #error:empty { display: none; }
+
+.student .columns {
+    display: grid; gap: 1.2rem; margin-top: 1.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    align-items: start;
+}
+.student .panel {
+    padding: 1.3rem; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--line);
+}
+.student .wide { grid-column: 1 / -1; }
+.student .panel h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.student .panel label { margin-bottom: .8rem; }
+
+.student .items { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.student .items li {
+    padding: .8rem 0 .8rem 1rem; margin-top: .6rem;
+    border-left: 3px solid var(--primary); overflow-wrap: anywhere;
+}
+.student .items li p { margin: .2rem 0 0; }
+.student .meta { font-size: .85rem; color: var(--muted); }
+.student .badge {
+    display: inline-block; margin-left: .5rem; padding: .1rem .6rem;
+    border-radius: 999px; font-size: .8rem; font-weight: 600;
+}
+.student .badge.ok { background: #e6f4ea; color: #1b7f3b; }
+.student .badge.wait { background: #fff3d6; color: #8a5a00; }
+.student .items li.empty { border-left-color: var(--line); color: var(--muted); }
