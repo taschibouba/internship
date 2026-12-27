@@ -1,7 +1,10 @@
 <nav xmlns:th="http://www.thymeleaf.org" th:fragment="menu">
-  <a th:href="@{/admin/students}">Students</a>
-  <a th:href="@{/admin/teachers}">Teachers</a>
-  <a th:href="@{/admin/companies}">Companies</a>
-  <a th:href="@{/admin/internships}">Internships</a>
-  <a th:href="@{/teacher}">Teacher space</a>
+  <th:block th:if="${role == 'ROLE_ADMIN'}">
+    <a th:href="@{/admin/students}">Students</a>
+    <a th:href="@{/admin/teachers}">Teachers</a>
+    <a th:href="@{/admin/companies}">Companies</a>
+    <a th:href="@{/admin/internships}">Internships</a>
+  </th:block>
+  <a th:if="${role == 'ROLE_TEACHER'}" th:href="@{/teacher}">My students</a>
+  <form th:action="@{/logout}" method="post"><button type="submit">Log out</button></form>
 </nav>

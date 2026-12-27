@@ -1,6 +1,8 @@
 package com.example.internship;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -13,9 +15,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.example.internship.entity.*;
 import com.example.internship.repository.*;
+import com.example.internship.security.AppUser;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -53,6 +57,10 @@ class TeacherPageTests {
 		return internships.save(internship);
 	}
 
+	private RequestPostProcessor teacher(Long id) {
+		return user(new AppUser(id, "t-teacher@example.com", "unused", "TEACHER"));
+	}
+
 	@Test
 	void teacherFollowsAnInternship() throws Exception {
 		Internship internship = newInternship();
@@ -63,24 +71,29 @@ class TeacherPageTests {
 		Long teacherId = internship.getTeacher().getId();
 		String page = "/teacher/" + teacherId + "/internships/" + internship.getId();
 
-		mvc.perform(post(page + "/meetings").param("dateTime", "2027-02-10T10:00").param("subject", "Review"))
+		mvc.perform(post(page + "/meetings").param("dateTime", "2027-02-10T10:00").param("subject", "Review").with(teacher(teacherId)).with(csrf()))
 				.andExpect(status().is3xxRedirection());
-		mvc.perform(post(page + "/observations").param("text", "Good start"))
+		mvc.perform(post(page + "/observations").param("text", "Good start").with(teacher(teacherId)).with(csrf()))
 				.andExpect(status().is3xxRedirection());
-		mvc.perform(post(page + "/steps/" + step.getId() + "/validate"))
+		mvc.perform(post(page + "/steps/" + step.getId() + "/validate").with(teacher(teacherId)).with(csrf()))
 				.andExpect(status().is3xxRedirection());
 
 		assertTrue(steps.findById(step.getId()).orElseThrow().isValidated());
-		mvc.perform(get("/teacher")).andExpect(status().isOk());
-		mvc.perform(get("/teacher/" + teacherId)).andExpect(status().isOk());
-		mvc.perform(get(page)).andExpect(status().isOk());
+		mvc.perform(get("/teacher").with(teacher(teacherId))).andExpect(status().is3xxRedirection());
+		mvc.perform(get("/teacher/" + teacherId).with(teacher(teacherId))).andExpect(status().isOk());
+		mvc.perform(get(page).with(teacher(teacherId))).andExpect(status().isOk());
 	}
 
 	@Test
 	void anotherTeacherCannotOpenIt() throws Exception {
 		Internship internship = newInternship();
 
-		mvc.perform(get("/teacher/999999/internships/" + internship.getId()))
-				.andExpect(status().isNotFound());
+		Long owner = internship.getTeacher().getId();
+		String path = "/teacher/" + owner + "/internships/" + internship.getId();
+
+		mvc.perform(get(path).with(teacher(owner + 1))).andExpect(status().isForbidden());
+		// Using their own id does not help either
+		mvc.perform(get("/teacher/" + (owner + 1) + "/internships/" + internship.getId())
+				.with(teacher(owner + 1))).andExpect(status().isNotFound());
 	}
 }

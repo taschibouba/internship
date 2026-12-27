@@ -12,6 +12,8 @@
   <div th:errors="*{lastName}"></div>
   <label>Email <input th:field="*{email}" type="email"></label>
   <div th:errors="*{email}"></div>
+  <label>Password <input type="password" name="password" autocomplete="new-password" placeholder="Empty: keep current"></label>
+  <div th:text="${passwordError}"></div>
   <button type="submit">Save</button>
 </form>
 <table>
