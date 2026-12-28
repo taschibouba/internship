@@ -21,6 +21,20 @@
   </tbody>
 </table>
 
+<h2>Deliverables</h2>
+<table>
+  <thead><tr><th>Date</th><th>Title</th><th>Link</th></tr></thead>
+  <tbody>
+    <tr th:each="d : ${deliverables}">
+      <td th:text="${d.date}"></td><td th:text="${d.title}"></td>
+      <td>
+        <a th:if="${d.url.startsWith('http://') or d.url.startsWith('https://')}" th:href="${d.url}" th:text="${d.url}" target="_blank" rel="noopener"></a>
+        <span th:unless="${d.url.startsWith('http://') or d.url.startsWith('https://')}" th:text="${d.url}"></span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 <h2>Meetings</h2>
 <form th:action="|${base}/meetings|" method="post">
   <label>Date and time <input type="datetime-local" name="dateTime" required></label>
