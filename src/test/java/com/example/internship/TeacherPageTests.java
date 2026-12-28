@@ -31,6 +31,7 @@ class TeacherPageTests {
 	@Autowired CompanyRepository companies;
 	@Autowired InternshipRepository internships;
 	@Autowired ProgressStepRepository steps;
+	@Autowired DeliverableRepository deliverables;
 
 	private Internship newInternship() {
 		Student student = new Student();
@@ -68,6 +69,11 @@ class TeacherPageTests {
 		step.setInternship(internship);
 		step.setTitle("Login page");
 		steps.save(step);
+		Deliverable deliverable = new Deliverable();
+		deliverable.setInternship(internship);
+		deliverable.setTitle("Report");
+		deliverable.setUrl("https://example.com/report");
+		deliverables.save(deliverable);
 		Long teacherId = internship.getTeacher().getId();
 		String page = "/teacher/" + teacherId + "/internships/" + internship.getId();
 

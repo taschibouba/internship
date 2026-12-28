@@ -1,5 +1,6 @@
 package com.example.internship.web;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -7,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.internship.entity.Student;
@@ -52,8 +54,12 @@ public class StudentController {
 	}
 
 	@PostMapping("/{id}/delete")
-	public String delete(@PathVariable Long id) {
-		service.delete(id);
+	public String delete(@PathVariable Long id, RedirectAttributes redirect) {
+		try {
+			service.delete(id);
+		} catch (DataIntegrityViolationException e) {
+			redirect.addFlashAttribute("error", "This student has an internship and cannot be deleted");
+		}
 		return "redirect:/admin/students";
 	}
 

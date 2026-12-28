@@ -27,14 +27,17 @@ public class TeacherSpaceController {
 	private final MeetingService meetings;
 	private final ObservationService observations;
 	private final ProgressStepService steps;
+	private final DeliverableService deliverables;
 
 	public TeacherSpaceController(TeacherService teachers, InternshipService internships,
-			MeetingService meetings, ObservationService observations, ProgressStepService steps) {
+			MeetingService meetings, ObservationService observations, ProgressStepService steps,
+			DeliverableService deliverables) {
 		this.teachers = teachers;
 		this.internships = internships;
 		this.meetings = meetings;
 		this.observations = observations;
 		this.steps = steps;
+		this.deliverables = deliverables;
 	}
 
 	@GetMapping
@@ -56,6 +59,7 @@ public class TeacherSpaceController {
 		model.addAttribute("meetings", meetings.findByInternship(id));
 		model.addAttribute("observations", observations.findByInternship(id));
 		model.addAttribute("steps", steps.findByInternship(id));
+		model.addAttribute("deliverables", deliverables.findByInternship(id));
 		return "teacher/follow-up";
 	}
 
