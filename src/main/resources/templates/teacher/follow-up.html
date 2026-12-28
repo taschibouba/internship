@@ -1,0 +1,69 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Teacher space</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1 th:text="|${internship.student.firstName} ${internship.student.lastName}|"></h1>
+<a th:href="@{/teacher/{t}(t=${teacherId})}">Back to my students</a>
+<th:block th:with="base=@{/teacher/{t}/internships/{id}(t=${teacherId},id=${internship.id})}">
+
+<h2>Progress steps</h2>
+<table>
+  <thead><tr><th>Date</th><th>Title</th><th>Description</th><th>Validation</th></tr></thead>
+  <tbody>
+    <tr th:each="s : ${steps}">
+      <td th:text="${s.date}"></td><td th:text="${s.title}"></td><td th:text="${s.description}"></td>
+      <td>
+        <span th:if="${s.validated}">Validated</span>
+        <form th:unless="${s.validated}" th:action="|${base}/steps/${s.id}/validate|" method="post"><button class="ok" type="submit">Validate</button></form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Deliverables</h2>
+<table>
+  <thead><tr><th>Date</th><th>Title</th><th>Link</th></tr></thead>
+  <tbody>
+    <tr th:each="d : ${deliverables}">
+      <td th:text="${d.date}"></td><td th:text="${d.title}"></td>
+      <td>
+        <a th:if="${d.url.startsWith('http://') or d.url.startsWith('https://')}" th:href="${d.url}" th:text="${d.url}" target="_blank" rel="noopener"></a>
+        <span th:unless="${d.url.startsWith('http://') or d.url.startsWith('https://')}" th:text="${d.url}"></span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Meetings</h2>
+<form th:action="|${base}/meetings|" method="post">
+  <label>Date and time <input type="datetime-local" name="dateTime" required></label>
+  <label>Subject <input name="subject" maxlength="255" required></label>
+  <button type="submit">Plan meeting</button>
+</form>
+<table>
+  <tbody>
+    <tr th:each="m : ${meetings}">
+      <td th:text="${#temporals.format(m.dateTime, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${m.subject}"></td>
+      <td><form th:action="|${base}/meetings/${m.id}/delete|" method="post" onsubmit="return confirm('Delete this meeting?')"><button type="submit">Delete</button></form></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Observations</h2>
+<form th:action="|${base}/observations|" method="post">
+  <label>Observation <textarea name="text" maxlength="2000" required></textarea></label>
+  <label>Recommendation <textarea name="recommendation" maxlength="2000"></textarea></label>
+  <button type="submit">Add observation</button>
+</form>
+<table>
+  <thead><tr><th>Date</th><th>Observation</th><th>Recommendation</th></tr></thead>
+  <tbody>
+    <tr th:each="o : ${observations}">
+      <td th:text="${o.date}"></td><td th:text="${o.text}"></td><td th:text="${o.recommendation}"></td>
+    </tr>
+  </tbody>
+</table>
+</th:block>
+</body>
+</html>

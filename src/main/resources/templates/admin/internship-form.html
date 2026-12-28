@@ -1,0 +1,51 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Internships</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: menu}"></div>
+<h1>Internship</h1>
+<form th:action="@{/admin/internships}" th:object="${internship}" method="post">
+  <input type="hidden" name="id" th:value="*{id}">
+
+  <label>Student
+    <select name="student">
+      <option value="">Choose</option>
+      <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.firstName + ' ' + s.lastName}"
+              th:selected="${internship.student != null and internship.student.id == s.id}"></option>
+    </select>
+  </label>
+  <div th:errors="*{student}"></div>
+
+  <label>Company
+    <select name="company">
+      <option value="">Choose</option>
+      <option th:each="c : ${companies}" th:value="${c.id}" th:text="${c.name}"
+              th:selected="${internship.company != null and internship.company.id == c.id}"></option>
+    </select>
+  </label>
+  <div th:errors="*{company}"></div>
+
+  <label>Teacher
+    <select name="teacher">
+      <option value="">Not assigned</option>
+      <option th:each="t : ${teachers}" th:value="${t.id}" th:text="${t.firstName + ' ' + t.lastName}"
+              th:selected="${internship.teacher != null and internship.teacher.id == t.id}"></option>
+    </select>
+  </label>
+
+  <label>Start date <input type="date" name="startDate" th:value="*{startDate}"></label>
+  <div th:errors="*{startDate}"></div>
+  <label>End date <input type="date" name="endDate" th:value="*{endDate}"></label>
+  <div th:errors="*{endDate}"></div>
+
+  <label>Status
+    <select name="status">
+      <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"
+              th:selected="${internship.status == st}"></option>
+    </select>
+  </label>
+
+  <button type="submit">Save</button>
+</form>
+</body>
+</html>

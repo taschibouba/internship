@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>My internship</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/student.css}">
+</head>
+<body class="student">
+<div th:replace="~{fragments/nav :: menu}"></div>
+
+<header class="hero">
+    <h1>My internship</h1>
+    <p id="info">Loading...</p>
+    <div id="period" hidden>
+        <progress id="periodBar" max="100" value="0" aria-label="Internship time elapsed"></progress>
+        <p id="periodText"></p>
+    </div>
+</header>
+
+<p id="error" role="alert"></p>
+
+<main class="columns">
+    <section class="panel">
+        <h2>Progress</h2>
+        <form id="stepForm">
+            <label>Title <input name="title" required maxlength="255"></label>
+            <label>Description <input name="description" maxlength="2000"></label>
+            <button type="submit">Declare progress</button>
+        </form>
+        <ul id="steps" class="items"></ul>
+    </section>
+
+    <section class="panel">
+        <h2>Deliverables</h2>
+        <form id="deliverableForm">
+            <label>Title <input name="title" required maxlength="255"></label>
+            <label>Link <input name="url" type="url" required maxlength="500" placeholder="https://"></label>
+            <button type="submit">Submit deliverable</button>
+        </form>
+        <ul id="deliverables" class="items"></ul>
+    </section>
+
+    <section class="panel wide">
+        <h2>Supervisor's observations</h2>
+        <ul id="observations" class="items"></ul>
+    </section>
+</main>
+
+<script th:src="@{/js/student.js}"></script>
+</body>
+</html>

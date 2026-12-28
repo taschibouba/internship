@@ -4,6 +4,7 @@
 <body>
 <div th:replace="~{fragments/nav :: menu}"></div>
 <h1>Companies</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
 <form th:action="@{/admin/companies}" th:object="${company}" method="post">
   <input type="hidden" th:field="*{id}">
   <label>Name <input th:field="*{name}"></label>
@@ -21,7 +22,6 @@
       <td th:text="${item.id}"></td><td th:text="${item.name}"></td><td th:text="${item.email}"></td><td th:text="${item.address}"></td>
       <td>
         <a th:href="@{/admin/companies/{id}/edit(id=${item.id})}">Edit</a>
-        <form th:action="@{/admin/companies/{id}/delete(id=${item.id})}" method="post"><button type="submit">Delete</button></form>
         <form th:action="@{/admin/companies/{id}/delete(id=${item.id})}" method="post" onsubmit="return confirm('Delete this item?')"><button type="submit">Delete</button></form>
       </td>
     </tr>
